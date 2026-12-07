@@ -1,5 +1,9 @@
 # Inbound Email Setup
 
+> **On Google Workspace?** Use [Connect Google Workspace](/google-workspace-connect) for incoming email instead of Parts 2 and 3 below. It needs no Gmail hosts or routing rules. Part 1 (DNS records) is still needed for sending. If you already created the routing rule in Part 3, you can delete it once Gmail sync is confirmed working; that page explains how.
+
+This page stays the setup for companies that receive email through Amazon SES.
+
 Please follow these exact steps to add the required DNS verification records to the domain registrar and configure the master email routing rules inside Google Admin.
 
 Copy the values from your Amazon SES domain identity (Easy DKIM, custom MAIL FROM, and DMARC). Detection of DNS changes may take up to 72 hours.

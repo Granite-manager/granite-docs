@@ -38,6 +38,17 @@
           }
         }
       },
+      "/google-workspace": {
+        "title": "Google Workspace Email",
+        "type": "group",
+        "children": {
+          "/google-workspace-connect": {
+            "title": "Connect Google Workspace",
+            "type": "page",
+            "filepath": "google-workspace-connect.md"
+          }
+        }
+      },
       "/inbound-email-setup": {
         "title": "Inbound Email Setup",
         "type": "page",
