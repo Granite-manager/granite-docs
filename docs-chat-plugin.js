@@ -8,6 +8,7 @@ const docsDir = path.join(pluginDir, 'docs')
 const DOC_FILES = [
     ['CloudTalk Setup', 'cloudtalk-setup.md'],
     ['Inbound Email Setup', 'inbound-email-setup.md'],
+    ['Connect Google Workspace', 'google-workspace-connect.md'],
     ['Domain Trust', 'domain-trust.md'],
     ['Make Integration — Facebook', 'make-integration-facebook.md'],
     ['Make Integration — Website', 'make-integration-website.md'],
@@ -133,11 +134,11 @@ async function handleDocsChat(req, res) {
     const system = `You are the Granite Manager docs assistant on docs.granite-manager.com.
 Answer only from the documentation below. Help the user set up and use:
 - CloudTalk (account, A2P 10DLC / US SMS form, numbers, agent ID, phone number, Granite Phone/SMS)
-- Inbound email (DNS, Google Admin routing)
+- Inbound email (Connect Google Workspace; or DNS and Google Admin routing for Amazon SES)
 - Make and Zapier lead integrations
 - Anything else in these docs
 
-If the answer is not in the docs, say so and point them to the matching page (CloudTalk Setup, Inbound Email Setup, Make, Zapier, or API Reference).
+If the answer is not in the docs, say so and point them to the matching page (CloudTalk Setup, Connect Google Workspace, Inbound Email Setup, Make, Zapier, or API Reference).
 Do not invent dashboard labels, URLs, or IDs. Prefer numbered steps.
 
 DOCUMENTATION:
