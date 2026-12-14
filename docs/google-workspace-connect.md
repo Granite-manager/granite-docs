@@ -1,6 +1,6 @@
 # Connect Google Workspace
 
-This page is for the Google Workspace administrator of a company that uses Granite Manager. It connects the company's Gmail mailboxes to Granite Manager so that incoming email shows up in the CRM **Emails** tab.
+This page is for the Google Workspace administrator of a company that uses Granite Manager. It connects the company's Gmail mailboxes to Granite Manager so that incoming email shows up in the CRM **Emails** tab, and email your people send from Granite Manager shows up in their Gmail **Sent** folder.
 
 No DNS records and no Gmail routing rules are needed for incoming email. It replaces Parts 2 and 3 of [Inbound Email Setup](/inbound-email-setup) for companies on Google Workspace.
 
@@ -17,16 +17,17 @@ You do it once, in two steps:
 
 ## What Granite Manager can and cannot do
 
-Granite Manager asks for read-only access. Google shows you the permissions before you install. There are two:
+Google shows you the permissions before you install. There are three:
 
 | Permission (scope name) | What Granite Manager uses it for |
 | --- | --- |
 | `gmail.readonly` — read email | Read new incoming email in each mailbox and copy it, with attachments, into the CRM. |
+| `gmail.insert` — add email to a mailbox | When someone sends an email from Granite Manager, put a copy of it into their own Gmail **Sent** folder (within a minute or two), so Gmail shows everything they sent. It can only add; it cannot read, change, or delete anything. |
 | `admin.directory.user.readonly` — read the list of users | Get the list of mailboxes in your organization. |
 
-Your Gmail stays untouched. Granite Manager does not send, delete, move, label, or mark messages as read. People keep using Gmail exactly as before.
+Apart from those Sent copies, your Gmail stays untouched. Granite Manager does not send from Gmail, delete, move, label, or mark messages as read. People keep using Gmail exactly as before.
 
-Google's screen describes each permission in its own words. The two scope names above are the ones to look for; there should be no others for mailbox data.
+Google's screen describes each permission in its own words. The three scope names above are the ones to look for; there should be no others for mailbox data.
 
 ## Step 1: Install the app from the Google Workspace Marketplace
 
@@ -137,7 +138,9 @@ Sources: [Uninstall a Marketplace app for your organization](https://knowledge.w
 
 **Do employees have to do anything?** No. The administrator installs and connects once. Nobody else signs in or approves anything.
 
-**Can employees tell?** Nothing changes in Gmail. No labels, no read marks, no forwarding.
+**Can employees tell?** Only one thing: email they send from Granite Manager now also appears in their Gmail **Sent** folder. Nothing else changes in Gmail. No labels, no read marks, no forwarding.
+
+**We installed the app before it asked for `gmail.insert`.** Incoming email keeps syncing. To get the Sent copies, open the app in **Domain Installed Apps**: its **Data Access** section shows **Partially granted**. Click **Grant access**. Until you do, email sent from Granite Manager is still delivered, it just does not appear in Gmail Sent.
 
 **Does it read old email?** No. Only email that arrives after you connect.
 
