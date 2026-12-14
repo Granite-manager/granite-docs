@@ -22,7 +22,7 @@ Google shows you the permissions before you install. There are three:
 | Permission (scope name) | What Granite Manager uses it for |
 | --- | --- |
 | `gmail.readonly` — read email | Read new incoming email in each mailbox and copy it, with attachments, into the CRM. |
-| `gmail.insert` — add email to a mailbox | When someone sends an email from Granite Manager, put a copy of it into their own Gmail **Sent** folder, so Gmail shows everything they sent. It can only add; it cannot read, change, or delete anything. |
+| `gmail.insert` — add email to a mailbox | When someone sends an email from Granite Manager, put a copy of it into their own Gmail **Sent** folder (within a minute or two), so Gmail shows everything they sent. It can only add; it cannot read, change, or delete anything. |
 | `admin.directory.user.readonly` — read the list of users | Get the list of mailboxes in your organization. |
 
 Apart from those Sent copies, your Gmail stays untouched. Granite Manager does not send from Gmail, delete, move, label, or mark messages as read. People keep using Gmail exactly as before.
